@@ -3,8 +3,16 @@ package ktx_odin
 import "core:c/libc"
 import vk "vendor:vulkan"
 
-@(export)
-foreign import lib "ktx.lib"
+when ODIN_OS == .Windows {
+    @(export)
+	foreign import lib "ktx.lib"
+} else when ODIN_OS == .Linux {
+    @(export)
+	foreign import lib "libktx.a"
+} else when ODIN_OS == .Darwin {
+    @(export)
+	foreign import lib "libktx.a"
+}
 
 ANIMDATA_KEY :: "KTXanimData"
 ORIENTATION_KEY :: "KTXorientation"
